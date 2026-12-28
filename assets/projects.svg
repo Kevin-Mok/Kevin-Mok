@@ -1,0 +1,64 @@
+<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 292' role='img'>
+<title>Behold, Bond and Brightwick · three projects written in Blood</title>
+<defs>
+  <linearGradient id='dusk' x2='0.3' y2='1'>
+    <stop stop-color='#351733'/><stop offset='1' stop-color='#160f20'/>
+  </linearGradient>
+  <linearGradient id='photo' x2='0' y2='1'>
+    <stop stop-color='#db455e'/><stop offset='1' stop-color='#ffd882'/>
+  </linearGradient>
+  <linearGradient id='frost' x2='0' y2='1'>
+    <stop stop-color='#492c57'/><stop offset='1' stop-color='#ff8e88'/>
+  </linearGradient>
+  <g id='fir'>
+    <path fill='#25152e' d='M0-92l-15 36h7l-16 31h11L-32 0h64L13-25h11L8-56h7z'/>
+    <path fill='#ffefe4' d='M0-92l-15 36 12-8 5 4 7-11z M-12-47l-12 22 17-9 11 3-7-12z M-20-15L-32 0l19-9 5-8z'/>
+  </g>
+</defs>
+<rect width='386' height='292' rx='18' fill='url(#dusk)'/>
+<rect x='407' width='386' height='292' rx='18' fill='url(#dusk)'/>
+<rect x='814' width='386' height='292' rx='18' fill='url(#dusk)'/>
+<g transform='translate(56 38)'>
+  <rect x='10' y='9' width='274' height='163' rx='12' fill='#ae384e'/>
+  <rect width='274' height='163' rx='12' fill='#160e22' stroke='#ff8776' stroke-width='3'/>
+  <path d='M0 33h274' stroke='#88405a' stroke-width='2'/>
+  <circle cx='20' cy='17' r='5' fill='#ff6467'/><circle cx='37' cy='17' r='5' fill='#ffaf72'/><circle cx='54' cy='17' r='5' fill='#ffe8b2'/>
+  <path d='M17 54h12m-12 21h12m-12 21h12m-12 21h12m-12 21h12' stroke='#7a4b66' stroke-width='5'/>
+  <path d='M46 54h32m6 0h23m-42 21h53m-35 21h27m-45 21h27m-46 21h22' stroke='#ff6877' stroke-width='8'/>
+  <path d='M116 54h59m-50 21h87m-111 42h57' stroke='#ffbd8a' stroke-width='8'/>
+  <path d='M183 54h35M118 96h67m-19 21h62' stroke='#fff3d9' stroke-width='8'/>
+  <rect x='111' y='86' width='80' height='20' fill='#ffc077' opacity='.38'/>
+  <path d='M242 49v96' stroke='#63334f' stroke-width='5'/><path d='M242 71v38' stroke='#ff7764' stroke-width='5'/>
+</g>
+<g transform='translate(600 124)'>
+  <g transform='rotate(-14)'><rect x='-126' y='-82' width='185' height='150' rx='8' fill='#f67b71'/><rect x='-118' y='-74' width='169' height='134' fill='#69214a'/></g>
+  <g transform='rotate(11)'><rect x='-56' y='-82' width='185' height='150' rx='8' fill='#fcb388'/><rect x='-48' y='-74' width='169' height='134' fill='#a53554'/></g>
+  <rect x='-103' y='-76' width='206' height='158' rx='8' fill='#ffedd6'/>
+  <path d='M-94-67H94V62H-94z' fill='url(#photo)'/>
+  <circle cx='39' cy='-22' r='27' fill='#fff3b9'/>
+  <path d='M-94 21l36-40 43 44 49-24 24 17 36-26v70H-94z' fill='#ae3554'/>
+  <path d='M-94 45l72-78 53 63 23-17 40 32v17H-94z' fill='#52203e'/>
+  <path d='M-51-2l29-31 22 27-19-9-10 10-4-6z' fill='#ffe5bd'/>
+  <path d='M-94 32q45-9 90 10t98-10v30H-94z' fill='#24152f'/>
+</g>
+<g transform='translate(1007 120)'>
+  <circle r='96' fill='url(#frost)'/>
+  <circle cx='32' cy='-48' r='26' fill='#fff2c5'/>
+  <path d='M-100 65q57-43 117-24t91 15q-94 66-208 9' fill='#d7bddb'/>
+  <use href='#fir' transform='translate(-76 57) scale(1.15)'/>
+  <use href='#fir' transform='translate(74 53) scale(1.37)'/>
+  <path d='M-54 58v-55l35-39 38 39v55z' fill='#612344'/>
+  <path d='M19 3h34v55H19z' fill='#361933'/>
+  <path d='M-19-36h40L58 4H19z' fill='#c986a5'/>
+  <path d='M-59 4l40-43H22L59 1M-19-39L22 4' fill='none' stroke='#fff2df' stroke-width='9' stroke-linecap='round' stroke-linejoin='round'/>
+  <path d='M-30 56V20h20v36M-26 0h12v12h-12zM28 18h15v18H28z' fill='#ffb552'/>
+  <use href='#fir' transform='translate(55 73) scale(.73)'/>
+  <use href='#fir' transform='translate(-105 68) scale(.64)'/>
+  <path d='M-113 72Q-48 43 8 63t108-3q-82 68-229 12' fill='#fff3e8'/>
+  <path stroke='#ffe8de' stroke-linecap='round' stroke-width='5' d='M-46-54h0m31-22h0m-61 60h0m167 13h0m-125-69h0m84 27h0m-112 12h0m71-27h0'/>
+  <circle cx='-54' cy='54' r='15' fill='#fff6fc'/>
+</g>
+<g font-family='Arial, sans-serif' font-weight='bold' font-size='36' text-anchor='middle' fill='#fff2e0'>
+  <text x='193' y='262'>Behold</text><text x='600' y='262'>Bond</text><text x='1007' y='262'>Brightwick</text>
+</g>
+</svg>

@@ -1,0 +1,6 @@
+/// `profilecore`: testable logic. No drawing code, no C.
+Package {
+    name: "profilecore"
+    caps: []
+    version: "0.1.0"
+}

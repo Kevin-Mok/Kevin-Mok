@@ -1,0 +1,18 @@
+#!/usr/bin/env bash
+set -euo pipefail
+cd "$(dirname "$0")/.."
+if [[ $# -gt 1 || ${1:-} != "" && $1 != --check ]]; then
+    echo "Usage: scripts/render [--check]" >&2
+    exit 2
+fi
+export BLOOD_CC="${BLOOD_CC:-clang-19}"
+mkdir -p target
+blood build app -o target/profile
+target/profile
+for file in README.md assets/{toronto,projects,activity}.svg; do
+    if [[ ${1:-} == --check ]]; then
+        diff -q "target/${file##*/}" "$file"
+    else
+        install -m 644 "target/${file##*/}" "$file"
+    fi
+done

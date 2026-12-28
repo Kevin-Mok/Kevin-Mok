@@ -1,0 +1,33 @@
+<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1000 216' role='img'>
+<title>Kevin Mok · Blood Stack · December 21–27, 2026</title>
+<defs>
+  <linearGradient id='area' x2='0' y2='1'>
+    <stop stop-color='#ff415e' stop-opacity='.54'/><stop offset='1' stop-color='#ff415e' stop-opacity='.03'/>
+  </linearGradient>
+</defs>
+<rect width='1000' height='216' rx='18' fill='#190f20'/>
+<g font-family='Arial, sans-serif' fill='#fff4e8'>
+  <text x='36' y='49' font-size='19' letter-spacing='2' fill='#ff938b' font-weight='bold'>BLOOD STACK</text>
+  <text x='33' y='119' font-size='68' font-weight='bold'>863<tspan font-size='32'> commits</tspan></text>
+  <text x='36' y='157' font-size='23'>21 public repositories</text>
+  <text x='36' y='188' font-size='21' fill='#dfa8ac'>Dec 21–27, 2026</text>
+  <path d='M355 28V188 M400 152H952' stroke='#553042'/>
+  <path d='M 400 152 C 446 152 446 152 492 152 C 538 152 538 152 584 152 C 630 152 630 80 676 80 C 722 80 722 72 768 72 C 814 72 814 87 860 87 C 906 87 906 76 952 76 V152 H400Z' fill='url(#area)'/>
+  <path d='M 400 152 C 446 152 446 152 492 152 C 538 152 538 152 584 152 C 630 152 630 80 676 80 C 722 80 722 72 768 72 C 814 72 814 87 860 87 C 906 87 906 76 952 76' fill='none' stroke='#ff786f' stroke-width='4'/>
+  <g font-size='20' text-anchor='middle'><circle cx='400' cy='152' r='6' fill='#ffba8c' stroke='#230f21' stroke-width='3'/>
+<text x='400' y='135' fill='#ffe5ce'>0</text>
+<text x='400' y='189' fill='#dfa8ac'>21</text><circle cx='492' cy='152' r='6' fill='#ffba8c' stroke='#230f21' stroke-width='3'/>
+<text x='492' y='135' fill='#ffe5ce'>0</text>
+<text x='492' y='189' fill='#dfa8ac'>22</text><circle cx='584' cy='152' r='6' fill='#ffba8c' stroke='#230f21' stroke-width='3'/>
+<text x='584' y='135' fill='#ffe5ce'>0</text>
+<text x='584' y='189' fill='#dfa8ac'>23</text><circle cx='676' cy='80' r='6' fill='#ffba8c' stroke='#230f21' stroke-width='3'/>
+<text x='676' y='63' fill='#ffe5ce'>212</text>
+<text x='676' y='189' fill='#dfa8ac'>24</text><circle cx='768' cy='72' r='6' fill='#ffba8c' stroke='#230f21' stroke-width='3'/>
+<text x='768' y='55' fill='#ffe5ce'>234</text>
+<text x='768' y='189' fill='#dfa8ac'>25</text><circle cx='860' cy='87' r='6' fill='#ffba8c' stroke='#230f21' stroke-width='3'/>
+<text x='860' y='70' fill='#ffe5ce'>192</text>
+<text x='860' y='189' fill='#dfa8ac'>26</text><circle cx='952' cy='76' r='6' fill='#ffba8c' stroke='#230f21' stroke-width='3'/>
+<text x='952' y='59' fill='#ffe5ce'>225</text>
+<text x='952' y='189' fill='#dfa8ac'>27</text></g>
+</g>
+</svg>

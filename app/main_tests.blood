@@ -1,0 +1,40 @@
+namespace profile
+
+priv fn check_points(ys: [u64]) needs { std.test.Asserts } {
+    let path = curve(ys)
+    let segments = path.split(" C ")
+    assert segments.len() == ys.len()
+    for i in 0..ys.len() {
+        assert segments[i].ends_with(" ${400 + i * 92} ${ys[i]}")
+    }
+}
+
+test "The curve passes through all points." {
+    check_points([12, 6, 20, 4, 14])
+    check_points([8, 0, 0, 3, 1, 5])
+    check_points([4, 4, 4, 10])
+    check_points([2, 12])
+    check_points([1])
+    assert curve([]) == ""
+}
+
+test "SVG line endpoints match circle positions." {
+    let svg = chart()
+    let ys: [u64; 7] = [152, 152, 152, 80, 72, 87, 76]
+    assert svg.contains(curve(ys))
+    for i in 0..ys.len() {
+        assert svg.contains("<circle cx='${400 + i * 92}' cy='${ys[i]}'")
+    }
+    assert svg.contains("863")
+}
+
+test "The profile leads with Blood Stack and embeds only local art." {
+    let text = readme()
+    assert text.starts_with("[![Kevin Mok")
+    assert text.contains("](https://github.com/blood-stack)")
+    assert text.contains("assets/toronto.svg")
+    assert text.contains("assets/projects.svg")
+    assert text.contains("assets/activity.svg")
+    assert !text.contains("](https://img.")
+    assert !text.contains("<img")
+}

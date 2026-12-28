@@ -1,0 +1,96 @@
+namespace profile
+
+priv fn day_x(i: u64) -> u64 { 400 + i * 92 }
+
+priv fn curve(ys: [u64]) -> str {
+    if ys.is_empty() { return "" }
+    let path = "M ${day_x(0)} ${ys[0]}"
+    for i in 1..ys.len() {
+        // Horizontal handles keep each segment between its two measured values.
+        let mid = day_x(i) - 46
+        path.push(" C $mid ${ys[i - 1]} $mid ${ys[i]} ${day_x(i)} ${ys[i]}")
+    }
+    path
+}
+
+priv fn chart() -> str {
+    let ys = profilecore.levels(profilecore.COUNTS)
+    let dots = ""
+    for i in 0..ys.len() {
+        let x = day_x(i)
+        let y = 152 - ys[i]
+        ys[i] = y
+        dots.push("""
+            <circle cx='$x' cy='$y' r='6' fill='#ffba8c' stroke='#230f21' stroke-width='3'/>
+            <text x='$x' y='${y - 17}' fill='#ffe5ce'>${profilecore.COUNTS[i]}</text>
+            <text x='$x' y='189' fill='#dfa8ac'>${21 + i}</text>
+            """)
+    }
+    let path = curve(ys)
+    """
+    <svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1000 216' role='img'>
+    <title>Kevin Mok · Blood Stack · December 21–27, 2026</title>
+    <defs>
+      <linearGradient id='area' x2='0' y2='1'>
+        <stop stop-color='#ff415e' stop-opacity='.54'/><stop offset='1' stop-color='#ff415e' stop-opacity='.03'/>
+      </linearGradient>
+    </defs>
+    <rect width='1000' height='216' rx='18' fill='#190f20'/>
+    <g font-family='Arial, sans-serif' fill='#fff4e8'>
+      <text x='36' y='49' font-size='19' letter-spacing='2' fill='#ff938b' font-weight='bold'>BLOOD STACK</text>
+      <text x='33' y='119' font-size='68' font-weight='bold'>${profilecore.total()}<tspan font-size='32'> commits</tspan></text>
+      <text x='36' y='157' font-size='23'>21 public repositories</text>
+      <text x='36' y='188' font-size='21' fill='#dfa8ac'>Dec 21–27, 2026</text>
+      <path d='M355 28V188 M400 152H952' stroke='#553042'/>
+      <path d='$path V152 H400Z' fill='url(#area)'/>
+      <path d='$path' fill='none' stroke='#ff786f' stroke-width='4'/>
+      <g font-size='20' text-anchor='middle'>$dots</g>
+    </g>
+    </svg>
+
+    """
+}
+
+priv fn readme() -> str {
+    """
+    [![Kevin Mok • Building Blood Stack in Toronto](assets/toronto.svg)](https://github.com/blood-stack)
+
+    I’m building [**Blood Stack**](https://github.com/blood-stack), a collection of Linux tools, Android apps and browser games written in [Blood](https://github.com/anomalyco/blood). Two pieces of that stack are [Brash](https://github.com/blood-stack/brash), a Fish-compatible shell, and [Bitty](https://github.com/blood-stack/bitty), a tiling terminal for Linux.
+
+    **[Try the demos](https://bloodstack.dev/)** · [Browse the code](https://github.com/orgs/blood-stack/repositories) · [My portfolio](https://kevin-mok.com/)
+
+    ## What I’m working on
+
+    [![Behold’s code viewer, Bond’s photo grid and Brightwick’s snowy courtyard](assets/projects.svg)](https://github.com/blood-stack)
+
+    - **[Behold](https://github.com/blood-stack/behold)** — Read highlighted code in the terminal. Pipe it to another program and the original bytes come through unchanged. [Download v0.1.0](https://github.com/blood-stack/behold/releases/tag/v0.1.0)
+    - **[Bond](https://github.com/blood-stack/bond)** — My Linux photo viewer keeps images ready for the GPU. I [fixed blurry thumbnails](https://github.com/blood-stack/bond/commit/2da0408d8bfe5b204d21588187818a68bfb111ed) on rectangular texture pages.
+    - **[Brightwick](https://github.com/blood-stack/brightwick)** — Walk through a snowy courtyard in WebGL. I [changed how snowballs roll](https://github.com/blood-stack/brightwick/commit/dbfd008f788ec84c63d7d421e93ca5ae537d6238) so you can steer them with a glancing push. [Play in your browser](https://bloodstack.dev/#brightwick)
+
+    [![My Blood Stack activity, December 21–27, 2026. ${profilecore.total()} commits across 21 public repositories.](assets/activity.svg)](https://github.com/orgs/blood-stack/repositories?sort=pushed)
+
+    [See my latest Blood Stack commits](https://github.com/search?q=org%3Ablood-stack+author%3AKevin-Mok&type=commits&s=committer-date&o=desc)
+
+    ## Beyond Blood
+
+    I build web apps with React, Next.js and TypeScript. My projects include a [trading club membership site](https://github.com/Kevin-Mok/nomar-trading-club-membership-site), a [chess analytics dashboard](https://github.com/Kevin-Mok/nextjs-chess-analytics) and a [drag-and-drop scheduler](https://github.com/Kevin-Mok/drag-drop-kanban-scheduler).
+
+    [Red Hat internship contributions](https://gist.github.com/Kevin-Mok/1652af7a7574c36abaf0ff7509756234) · [My terminal workflow for coding agents](https://github.com/Kevin-Mok/ai-cli-workflow) · [Next.js portfolio source](https://github.com/Kevin-Mok/nextjs-portfolio-showcase)
+
+    **Available for freelance work** · [Upwork](https://www.upwork.com/freelancers/kevinmok) · [LinkedIn](https://www.linkedin.com/in/kev-mok/)
+
+    ---
+
+    [See how Blood renders this README and all three SVGs.](docs/rendering.md)
+
+    """
+}
+
+pub fn main() fails { std.sys.IoError } {
+    provide { std.sys.SystemFs } {
+        std.sys.write_text("target/README.md", readme())?
+        std.sys.write_text("target/toronto.svg", skyline())?
+        std.sys.write_text("target/projects.svg", showcase())?
+        std.sys.write_text("target/activity.svg", chart())?
+    }
+}

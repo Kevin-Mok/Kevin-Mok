@@ -1,0 +1,16 @@
+namespace profile
+
+test "The skyline identifies the developer and the organization." {
+    let svg = skyline()
+    assert svg.contains("Kevin Mok")
+    assert svg.contains("Blood Stack")
+    assert svg.contains("<title>")
+}
+
+test "The project illustration uses local vector shapes." {
+    let svg = showcase()
+    assert svg.contains("<title>")
+    assert svg.contains("<path")
+    assert !svg.contains("<image")
+    assert !svg.contains("<script")
+}

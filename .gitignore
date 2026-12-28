@@ -1,0 +1,4 @@
+/.blood/
+/target/
+__pycache__/
+/output/playwright/

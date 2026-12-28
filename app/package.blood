@@ -1,0 +1,8 @@
+/// `profile`: the entry point and wiring.
+Package {
+    name: "profile"
+    version: "0.1.0"
+    entry: "profile.main"
+    deps: [Dep { name: "profilecore" }]
+    caps: [.Fs]
+}

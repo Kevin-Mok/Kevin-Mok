@@ -1,0 +1,17 @@
+namespace profilecore
+
+pub const COUNTS: [u64; 7] = [0, 0, 0, 212, 234, 192, 225]
+
+pub fn total() -> u64 {
+    let sum: u64 = 0
+    for count in COUNTS { sum += count }
+    sum
+}
+
+pub fn levels(counts: [u64]) -> Vec<u64> {
+    let peak: u64 = 1
+    for count in counts { if count > peak { peak = count } }
+    let heights: Vec<u64> = []
+    for count in counts { heights.push(count * 80 / peak) }
+    heights
+}

@@ -1,0 +1,14 @@
+namespace profilecore
+
+test "The launch week sums public commit contributions." {
+    assert total() == 863
+}
+
+test "Empty and quiet periods need no divisor." {
+    assert levels([]).is_empty()
+    assert levels([0, 0]) == [0, 0]
+}
+
+test "The busiest day fits and equal values share a height." {
+    assert levels([3, 6, 3, 0]) == [40, 80, 40, 0]
+}
