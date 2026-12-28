@@ -57,8 +57,8 @@ priv fn link(file: str, label: str, url: str, width: u64, phone_width: u64) -> s
     "<a href=\"$url\"><picture><source media=\"(max-width: 700px)\" srcset=\"assets/$phone.svg\" width=\"$phone_width%\"><img src=\"assets/$file.svg\" width=\"$width%\" align=\"top\" alt=\"$label\"></picture></a>"
 }
 
-priv fn gif(name: str, label: str, url: str, width: u64) -> str {
-    "<a href=\"$url\"><picture><source media=\"(max-width: 700px)\" srcset=\"assets/$name.gif\" width=\"100%\"><img src=\"assets/$name.gif\" width=\"$width%\" align=\"top\" alt=\"$label\"></picture></a>"
+priv fn showcase(name: str, label: str, url: str, width: u64) -> str {
+    "<a href=\"$url\"><picture><source media=\"(max-width: 700px)\" srcset=\"assets/$name.webp\" width=\"100%\"><source media=\"(min-width: 0px)\" srcset=\"assets/$name.webp\"><img src=\"assets/$name.gif\" width=\"$width%\" align=\"top\" alt=\"$label\"></picture></a>"
 }
 
 priv fn icon(p: Project, site: str) -> str {
@@ -71,13 +71,13 @@ priv fn readme() -> str {
     let text = "<p>"
     text.push(link("hero", "Kevin Mok · Bloodstack — 28 projects built with and around Blood", org, 100, 100))
     text.push("<br>")
-    text.push(gif("blood", "Drag and tap the Blood fluid simulation", "${site}#top", 100))
+    text.push(showcase("blood", "Drag and tap the Blood fluid simulation", "${site}#top", 100))
     text.push("<br>\n")
-    text.push(gif("bullet", "Play bullet · slow-motion sniper shot", "${site}#bullet", 31))
+    text.push(showcase("bullet", "Play bullet · slow-motion sniper shot", "${site}#bullet", 31))
     text.push("\n")
-    text.push(gif("brightwick", "Play brightwick · walk the snowy plaza", "${site}#brightwick", 31))
+    text.push(showcase("brightwick", "Play brightwick · walk the snowy plaza", "${site}#brightwick", 31))
     text.push("\n")
-    text.push(gif("bvid", "Compare bvid frame rates on the graphics card", "${site}#bvid", 31))
+    text.push(showcase("bvid", "Compare bvid frame rates on the graphics card", "${site}#bvid", 31))
     text.push("<br>")
     text.push(link("note", "I’m Kevin Mok. I build Linux tools, Android apps and games.", "https://kevin-mok.com/", 100, 100))
     text.push("<br>")

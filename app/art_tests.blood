@@ -10,6 +10,11 @@ test "Every project has its own linked Bloodstack demo in the catalog." {
 
 test "The showcase leads with the fluid demo, then the three project GIFs." {
     let text = readme()
+    assert text.split(".webp").len() == 9
+    assert text.contains("assets/blood.webp")
+    assert text.contains("assets/bullet.webp")
+    assert text.contains("assets/brightwick.webp")
+    assert text.contains("assets/bvid.webp")
     let fluid = text.find("assets/blood.gif")?
     assert fluid < text.find("assets/bullet.gif")?
     assert fluid < text.find("assets/icons/bullet.png")?

@@ -18,21 +18,11 @@ Chrome captured the real Blood WebAssembly canvas with reduced motion, using the
 
 ## Showcase captures
 
-The four GIFs come from the live site, not hand-drawn art. `assets/blood.gif` records the hero fluid splashing and dragging under the mouse. `assets/bullet.gif`, `assets/brightwick.gif` and `assets/bvid.gif` record the top three catalog demos in site order. `assets/icons/*.png` are 160×96 crops of each of the 28 section panels.
+Chrome captures the fluid canvas, Bullet, Brightwick and bvid from [Bloodstack](https://bloodstack.dev/). The profile uses looping WebP on desktop and mobile. The original GIFs remain fallbacks. GitHub serves static markup, so playback requires no script on the profile.
 
-All captures run on a virtual display with Chrome's SwiftShader WebGL, then `ffmpeg` records the X11 display and palette-quantises the cut:
+Run `scripts/showcase` with Python 3 and Pillow with animated WebP support to check every frame deadline, loop flag and file size. To refresh a clip, capture one PNG per simulation step in Chrome. Queue animation callbacks before navigation, advance the clock by 1/60 second per step and wait for each screenshot before advancing again. A real-time screen recording can duplicate frames when rendering falls behind. Keep bvid's processor row at its native 19 fps.
 
-```bash
-Xvfb :99 -screen 0 1280x800x24 &
-DISPLAY=:99 google-chrome --kiosk --window-size=1280,800 \
-  --use-gl=angle --use-angle=swiftshader --enable-unsafe-swiftshader \
-  --ignore-gpu-blocklist URL
-DISPLAY=:99 ffmpeg -f x11grab -video_size 1280x800 -framerate 15 -i :99 -t 8 clip.mp4
-ffmpeg -i clip.mp4 -vf 'crop=1240:700:20:60,scale=960:-1:flags=lanczos,fps=13' \
-  -vf 'split[a][b];[a]palettegen=stats_mode=diff[p];[b][p]paletteuse' -loop 0 out.gif
-```
-
-Interaction is driven with `xdotool` (move, click, keys), while the bvid and icon captures use `Page.captureScreenshot` over the Chrome DevTools Protocol. Keep each GIF under 4 MB, 8 seconds and 800-960 px wide; re-record when a demo changes. Fluid interaction, game controls and the mobile drawer run on [bloodstack.dev](https://bloodstack.dev/). The README itself runs no JavaScript.
+Place numbered frames starting at `000.png` under `target/frames/{blood,bullet,brightwick,bvid}/`. Use the frame counts in `scripts/showcase`. Run `scripts/showcase --frames target/frames` to encode all four loops. The encoder checks all files before replacing any. Inspect the motion and refresh the GIF fallbacks when the featured projects change. The 28 catalog icons are 160×96 crops of the live panels.
 
 To refresh the catalog, compare `PROJECTS` in `app/art.blood` with the ordered links in the site's `#toc`. Update the headings, tests and affected captures together. Rebuild and verify all link destinations before committing.
 
