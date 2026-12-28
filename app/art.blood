@@ -55,20 +55,6 @@ priv fn fonts() -> str needs { std.sys.Fs } fails { std.sys.IoError } {
     """
 }
 
-priv fn stamp(label: str, width: u64, tail: str) -> str {
-    """
-    <defs>
-      <filter id="stamp-ink" x="-12%" y="-25%" width="124%" height="150%" color-interpolation-filters="sRGB">
-        <feTurbulence type="fractalNoise" baseFrequency="0.055 0.085" numOctaves="2" seed="7" result="n"/>
-        <feDisplacementMap in="SourceGraphic" in2="n" scale="3.4" xChannelSelector="R" yChannelSelector="G"/>
-      </filter>
-    </defs>
-    <rect x="4" y="9" width="$width" height="37" rx="2" fill="#ff5369" filter="url(#stamp-ink)"/>
-    <text x="11" y="37" font-size="27" font-weight="700" letter-spacing=".5" fill="#0a0a0a">$label</text>
-    <text x="${width + 6}" y="37" font-size="27">$tail</text>
-    """
-}
-
 priv fn navigation(label: str, width: u64) -> str {
     """
     <rect y="4" width="${width + 14}" height="44" fill="#0a0a0a" opacity=".78"/>
@@ -97,9 +83,6 @@ priv fn masthead(style: str) needs { std.sys.Fs } fails { std.sys.IoError, std.M
         <g transform="translate(26 16) scale(.91)">$logo</g>
         <text x="32" y="220" font-size="27">Explore ${PROJECTS.len()} projects built with and around Blood.</text>
         """)?
-    strip("play-bullet", 230, 58, style, "<g transform='translate(28 0) scale(.94 1)'>${stamp("PLAY bullet", 196, ",")}</g>")?
-    strip("play-brightwick", 290, 58, style, "<g transform='translate(14 0) scale(.94 1)'>${stamp("PLAY brightwick", 264, ",")}</g>")?
-    strip("compare", 480, 58, style, stamp("COMPARE FRAME RATES", 334, "."))?
     strip("note", 1000, 66, style, """
         <rect x="22" y="9" width="775" height="43" fill="#0a0a0a" opacity=".78"/>
         <text x="32" y="38" font-size="20" fill="#bdb8b2">I’m Kevin Mok. I build Linux tools, Android apps and games.</text>
@@ -107,22 +90,11 @@ priv fn masthead(style: str) needs { std.sys.Fs } fails { std.sys.IoError, std.M
     strip("github", 230, 60, style, "<g transform='translate(26 0)'>${navigation("bloodstack", 153)}</g>")?
     strip("portfolio", 240, 60, style, navigation("kevin-mok.com", 191))?
     strip("about", 530, 60, style, navigation("About Blood", 165))?
-    strip("landing", 1000, 98, style, """
-        <text x="32" y="33" font-size="19" font-weight="700" letter-spacing="2">${PROJECTS.len()} PROJECTS</text>
-        <path d="M32 46H968" stroke="#514345"/>
-        <rect y="47" width="1000" height="51" fill="#0a0a0a" opacity=".82"/>
-        <text x="36" y="79" font-size="16" font-weight="700" fill="#ff6173">00</text>
-        <text x="69" y="79" font-size="20" font-weight="700">landing</text>
-        <text x="962" y="79" font-size="17" text-anchor="end" fill="#bdb8b2">Hero view</text>
-        """)?
     strip("phone-hero", 400, 198, style, """
         <g transform="translate(10 20) scale(.505)">$logo</g>
         <text x="16" y="149" font-size="20">Explore ${PROJECTS.len()} projects built</text>
         <text x="16" y="181" font-size="20">with and around Blood.</text>
         """)?
-    strip("phone-play-bullet", 172, 48, style, "<g transform='translate(12 3) scale(.72)'>${stamp("PLAY bullet", 196, ",")}</g>")?
-    strip("phone-play-brightwick", 228, 48, style, "<g transform='translate(1 3) scale(.72)'>${stamp("PLAY brightwick", 264, ",")}</g>")?
-    strip("phone-compare", 400, 48, style, "<g transform='translate(12 3) scale(.72)'>${stamp("COMPARE FRAME RATES", 334, ".")}</g>")?
     strip("phone-note", 400, 76, style, """
         <rect x="9" y="7" width="379" height="64" fill="#0a0a0a" opacity=".78"/>
         <text x="16" y="31" font-size="17" fill="#bdb8b2">I’m Kevin Mok. I build Linux tools,</text>
@@ -131,97 +103,4 @@ priv fn masthead(style: str) needs { std.sys.Fs } fails { std.sys.IoError, std.M
     strip("phone-github", 120, 48, style, "<g transform='translate(11 5) scale(.65)'>${navigation("bloodstack", 153)}</g>")?
     strip("phone-portfolio", 144, 48, style, "<g transform='translate(5 5) scale(.65)'>${navigation("kevin-mok.com", 191)}</g>")?
     strip("phone-about", 136, 48, style, "<g transform='translate(7 5) scale(.65)'>${navigation("About Blood", 165)}</g>")?
-    strip("phone-landing", 400, 100, style, """
-        <text x="16" y="34" font-size="17" font-weight="700" letter-spacing="2">${PROJECTS.len()} PROJECTS</text>
-        <rect y="52" width="400" height="48" fill="#0a0a0a" opacity=".82"/>
-        <path d="M16 52H384" stroke="#514345"/>
-        <text x="20" y="83" font-size="14" font-weight="700" fill="#ff6173">00</text>
-        <text x="49" y="83" font-size="17" font-weight="700">landing</text>
-        <text x="380" y="83" font-size="15" text-anchor="end" fill="#bdb8b2">Hero view</text>
-        """)?
-}
-
-priv fn row(i: u64) -> str {
-    let project = PROJECTS[i]
-    let number = if i < 9 { "0${i + 1}" } else { "${i + 1}" }
-    """
-    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 58" font-family="Hack,DejaVu Sans Mono,monospace">
-    <title>$number ${project.name} · ${project.description}</title>
-    <style>@media(max-width:320px){.desc{font-size:18px}.name{font-size:21px}.num{font-size:18px}}</style>
-    <rect width="500" height="58" fill="#0a0a0a"/>
-    <g transform="translate(22 0)">
-      <path d="M0 .5H456" stroke="#514345"/>
-      <text class="num" x="5" y="36" fill="#ff6173" font-size="16" font-weight="bold">$number</text>
-      <text class="name" x="43" y="37" fill="#f4f2ee" font-size="20" font-weight="bold">${project.name}</text>
-      <text class="desc" x="450" y="36" fill="#bdb8b2" font-size="17" text-anchor="end">${project.description}</text>
-    </g>
-    </svg>
-
-    """
-}
-
-priv struct Feature {
-    name: str
-    edition: str
-    summary: str
-    action: str
-    path: str
-    height: u64
-}
-
-priv const FEATURES: [Feature; 3] = [
-    Feature {
-        name: "brightwick"
-        edition: "02 / GAME / WEBGL2"
-        summary: "I made snowballs steerable.\nPush one from the side to\nchange its path as it rolls\nthrough the courtyard."
-        action: "View the change"
-        path: "commit/dbfd008f788ec84c63d7d421e93ca5ae537d6238"
-        height: 550
-    }
-    Feature {
-        name: "bond"
-        edition: "04 / MEDIA / LINUX"
-        summary: "I fixed blurry thumbnails\nin my Linux photo viewer\nwhen the GPU uses\nrectangular texture pages."
-        action: "View the change"
-        path: "commit/2da0408d8bfe5b204d21588187818a68bfb111ed"
-        height: 722
-    }
-    Feature {
-        name: "behold"
-        edition: "23 / TERMINAL / LINUX"
-        summary: "I shipped a code pager\nthat highlights text in\nthe terminal and preserves\nevery byte in a pipe."
-        action: "Get v0.1.0"
-        path: "releases/tag/v0.1.0"
-        height: 359
-    }
-]
-
-priv fn feature_art(f: Feature, style: str) needs { std.sys.Fs } fails { std.sys.IoError } {
-    let lines = ""
-    for line in f.summary.lines() { lines.push("<tspan x='28' dy='32'>$line</tspan>") }
-    // The 32% rail and 68% screenshot share a baseline at the screenshot’s native height.
-    std.sys.write_text("target/assets/${f.name}.svg", """
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 351.059 ${f.height}">
-        <title>${f.name} · ${f.action}</title>
-        $style
-        <rect width="100%" height="100%" fill="#0a0a0a"/>
-        <text x="28" y="42" fill="#ff6173" font-size="16" letter-spacing="1">${f.edition}</text>
-        <text x="27" y="95" fill="#f4f2ee" font-size="40" font-weight="700">${f.name}</text>
-        <text y="110" fill="#e3ddd7" font-size="18">$lines</text>
-        <text x="28" y="307" fill="#ff6173" font-size="18" text-decoration="underline">↗ ${f.action}</text>
-        </svg>
-
-        """)?
-    std.sys.write_text("target/assets/phone-${f.name}.svg", """
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 275">
-        <title>${f.name} · ${f.action}</title>
-        $style
-        <rect width="400" height="275" fill="#0a0a0a"/>
-        <text x="28" y="33" fill="#ff6173" font-size="15">${f.edition}</text>
-        <text x="27" y="72" fill="#f4f2ee" font-size="32" font-weight="700">${f.name}</text>
-        <text y="78" fill="#e3ddd7" font-size="19">$lines</text>
-        <text x="28" y="255" fill="#ff6173" font-size="18" text-decoration="underline">↗ ${f.action}</text>
-        </svg>
-
-        """)?
 }

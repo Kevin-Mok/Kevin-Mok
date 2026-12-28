@@ -57,36 +57,42 @@ priv fn link(file: str, label: str, url: str, width: u64, phone_width: u64) -> s
     "<a href=\"$url\"><picture><source media=\"(max-width: 700px)\" srcset=\"assets/$phone.svg\" width=\"$phone_width%\"><img src=\"assets/$file.svg\" width=\"$width%\" align=\"top\" alt=\"$label\"></picture></a>"
 }
 
+priv fn gif(name: str, label: str, url: str, width: u64) -> str {
+    "<a href=\"$url\"><picture><source media=\"(max-width: 700px)\" srcset=\"assets/$name.gif\" width=\"100%\"><img src=\"assets/$name.gif\" width=\"$width%\" align=\"top\" alt=\"$label\"></picture></a>"
+}
+
+priv fn icon(p: Project, site: str) -> str {
+    "<a href=\"${site}#${p.name}\"><picture><source media=\"(max-width: 700px)\" srcset=\"assets/icons/${p.name}.png\" width=\"30%\"><img src=\"assets/icons/${p.name}.png\" width=\"13%\" align=\"top\" alt=\"${p.name} · ${p.description}\"></picture></a>"
+}
+
 priv fn readme() -> str {
     let org = "https://github.com/blood-stack"
     let site = "https://bloodstack.dev/"
     let text = "<p>"
     text.push(link("hero", "Kevin Mok · Bloodstack — 28 projects built with and around Blood", org, 100, 100))
     text.push("<br>")
-    text.push(link("play-bullet", "Play bullet", "${site}#bullet", 23, 43))
-    text.push(link("play-brightwick", "Play brightwick", "${site}#brightwick", 29, 57))
-    text.push(link("compare", "Compare frame rates in bvid", "${site}#bvid", 48, 100))
+    text.push(gif("blood", "Drag and tap the Blood fluid simulation", "${site}#top", 100))
+    text.push("<br>\n")
+    text.push(gif("bullet", "Play bullet · slow-motion sniper shot", "${site}#bullet", 31))
+    text.push("\n")
+    text.push(gif("brightwick", "Play brightwick · walk the snowy plaza", "${site}#brightwick", 31))
+    text.push("\n")
+    text.push(gif("bvid", "Compare bvid frame rates on the graphics card", "${site}#bvid", 31))
     text.push("<br>")
     text.push(link("note", "I’m Kevin Mok. I build Linux tools, Android apps and games.", "https://kevin-mok.com/", 100, 100))
     text.push("<br>")
     text.push(link("github", "Blood Stack on GitHub", org, 23, 30))
     text.push(link("portfolio", "kevin-mok.com", "https://kevin-mok.com/", 24, 36))
     text.push(link("about", "About Blood", "https://blood-lang.org/", 53, 34))
-    text.push("<br>")
-    text.push(link("landing", "28 projects · Open Bloodstack", "${site}#top", 100, 100))
+    text.push("</p>\n\n**28 projects** built with and around Blood · [open the catalog](${site}#top)\n\n<p>")
     for i in 0..PROJECTS.len() {
-        if i % 2 == 0 { text.push("<br>\n") }
-        let p = PROJECTS[i]
-        text.push(link("index/${p.name}", "${p.name} · ${p.description}", "${site}#${p.name}", 50, 100))
-    }
-    for f in FEATURES {
-        text.push("<br>\n")
-        text.push(link(f.name, "${f.name} · ${f.summary.replace("\n", " ")} ${f.action}", "$org/${f.name}/${f.path}", 32, 100))
-        let shot = "assets/${f.name}.png"
-        text.push("<a href=\"${site}#${f.name}\"><picture><source media=\"(max-width: 700px)\" srcset=\"$shot\" width=\"100%\"><img src=\"$shot\" width=\"68%\" align=\"top\" alt=\"Try ${f.name} on Bloodstack\"></picture></a>")
+        text.push(icon(PROJECTS[i], site))
+        text.push("\n")
     }
     text.push("""
-        <br><a href="https://github.com/search?q=org%3Ablood-stack+author%3AKevin-Mok&amp;type=commits&amp;s=committer-date&amp;o=desc"><img src="assets/activity.svg" width="100%" align="top" alt="Kevin Mok · ${profilecore.total()} commits across 21 public Blood Stack repositories · Dec 21–27, 2026"></a></p>
+        </p>
+
+        <a href="https://github.com/search?q=org%3Ablood-stack+author%3AKevin-Mok&amp;type=commits&amp;s=committer-date&amp;o=desc"><img src="assets/activity.svg" width="100%" align="top" alt="Kevin Mok · ${profilecore.total()} commits across 21 public Blood Stack repositories · Dec 21–27, 2026"></a>
 
         **[My latest commits](https://github.com/search?q=org%3Ablood-stack+author%3AKevin-Mok&type=commits&s=committer-date&o=desc)** · [Blood Stack repositories](https://github.com/blood-stack) · [How I built this profile in Blood](docs/rendering.md)
 
@@ -110,10 +116,6 @@ pub fn main() fails { std.sys.IoError, std.Malformed } {
         std.sys.write_text("target/README.md", readme())?
         let style = fonts()?
         masthead(style)?
-        for f in FEATURES { feature_art(f, style)? }
-        for i in 0..PROJECTS.len() {
-            std.sys.write_text("target/assets/index/${PROJECTS[i].name}.svg", row(i))?
-        }
         std.sys.write_text("target/assets/activity.svg", chart(style))?
     }
 }

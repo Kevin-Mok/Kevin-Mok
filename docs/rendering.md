@@ -14,9 +14,25 @@ Edit the Blood sources. A clean staging directory keeps obsolete images out of n
 
 The [28-project catalog](https://github.com/blood-stack/bloodstack/tree/87066086c8a67850c5e2fbe38c4aed63f2f64bdb/plans/prototype) provides the order, names, descriptions, wordmark, ink filter, color values and type. The [Hack license](../brand/LICENSE-Hack.md) covers the lettering and subset web fonts. The [fluid simulation license](../brand/LICENSE-blood) accompanies the captured backgrounds.
 
-Chrome captured the real Blood WebAssembly canvas with reduced motion, using the desktop and portrait layouts. The PNG regions in `brand/` are frozen inputs. Blood embeds them and both Hack weights in the header SVGs. The compact directory uses a local monospace fallback. Below 701 px, picture sources change the layout to a portrait header and a single column. GitHub clients that ignore picture sources receive the desktop layout.
+Chrome captured the real Blood WebAssembly canvas with reduced motion, using the desktop and portrait layouts. The PNG regions in `brand/` are frozen inputs. Blood embeds them and both Hack weights in the header SVGs. Below 701 px, picture sources change the layout to a portrait header and wider icons. GitHub clients that ignore picture sources receive the desktop layout.
 
-The [Brightwick](../assets/brightwick.png), [Bond](../assets/bond.png) and [Behold](../assets/behold.png) screenshots show the actual demo panels. Click a screenshot to try its demo or the adjacent text to inspect a commit or release. Fluid interaction, game controls and the mobile drawer run on [bloodstack.dev](https://bloodstack.dev/). The README itself runs no JavaScript.
+## Showcase captures
+
+The four GIFs come from the live site, not hand-drawn art. `assets/blood.gif` records the hero fluid splashing and dragging under the mouse. `assets/bullet.gif`, `assets/brightwick.gif` and `assets/bvid.gif` record the top three catalog demos in site order. `assets/icons/*.png` are 160×96 crops of each of the 28 section panels.
+
+All captures run on a virtual display with Chrome's SwiftShader WebGL, then `ffmpeg` records the X11 display and palette-quantises the cut:
+
+```bash
+Xvfb :99 -screen 0 1280x800x24 &
+DISPLAY=:99 google-chrome --kiosk --window-size=1280,800 \
+  --use-gl=angle --use-angle=swiftshader --enable-unsafe-swiftshader \
+  --ignore-gpu-blocklist URL
+DISPLAY=:99 ffmpeg -f x11grab -video_size 1280x800 -framerate 15 -i :99 -t 8 clip.mp4
+ffmpeg -i clip.mp4 -vf 'crop=1240:700:20:60,scale=960:-1:flags=lanczos,fps=13' \
+  -vf 'split[a][b];[a]palettegen=stats_mode=diff[p];[b][p]paletteuse' -loop 0 out.gif
+```
+
+Interaction is driven with `xdotool` (move, click, keys), while the bvid and icon captures use `Page.captureScreenshot` over the Chrome DevTools Protocol. Keep each GIF under 4 MB, 8 seconds and 800-960 px wide; re-record when a demo changes. Fluid interaction, game controls and the mobile drawer run on [bloodstack.dev](https://bloodstack.dev/). The README itself runs no JavaScript.
 
 To refresh the catalog, compare `PROJECTS` in `app/art.blood` with the ordered links in the site's `#toc`. Update the headings, tests and affected captures together. Rebuild and verify all link destinations before committing.
 

@@ -11,9 +11,9 @@ blood build app -o target/profile
 stage=$(mktemp -d "$PWD/target/render.XXXXXXXX")
 trap 'rm -rf "$stage"' EXIT
 ln -s "$PWD/brand" "$stage/brand"
-mkdir -p "$stage/target/assets/index"
+mkdir -p "$stage/target/assets"
 (cd "$stage" && ../profile)
-for output in "$stage"/target/{README.md,assets/*.svg,assets/index/*.svg}; do
+for output in "$stage"/target/{README.md,assets/*.svg}; do
     file=${output#"$stage/target/"}
     if [[ ${1:-} == --check ]]; then
         diff -q "$output" "$file"
