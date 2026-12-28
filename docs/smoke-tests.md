@@ -1,15 +1,15 @@
 # Check the GitHub profile
 
-Render the profile, inspect the illustrations at two widths and follow the project links.
+Rebuild the profile and compare it with [Bloodstack](https://bloodstack.dev/) in Chrome. Check desktop and phone sizes before following the project links.
 
-## Artwork
+## Header and directory
 
-**Action** Run `scripts/render` and open the SVG files in Chrome. Compare desktop width with a narrow window.
+**Action** Run `scripts/render --check`. Open [Kevin’s profile](https://github.com/Kevin-Mok) at 1420 and 390 CSS pixels.
 
-**Expected** The skyline keeps Kevin’s name clear of the tower. The three illustrations match the project order. Every chart dot sits on the curve. The date and repository count describe a snapshot.
+**Expected** The real droplet logo, Hack lettering and red highlights sit over the ruby fluid. No white seams separate the header links. The directory runs from 01 bullet through 28 bmoi in two desktop columns or one phone column. All titles and descriptions fit.
 
-## GitHub
+## Link targets
 
-**Action** Open [the profile](https://github.com/Kevin-Mok). Follow the header, demos, project links and latest commits link.
+**Action** Follow each highlighted action and a project at the start, middle and end of the list. Use the keyboard to visit the featured project descriptions and screenshots separately.
 
-**Expected** The header opens Blood Stack. The demo site loads. Behold links to a release, Bond and Brightwick link to Kevin’s changes, and GitHub search filters commits by organization and author.
+**Expected** The actions open bullet, brightwick and bvid. Each directory link opens the matching demo. Brightwick and Bond descriptions open Kevin’s commits. Behold opens its release. The screenshots open the interactive sections. The activity chart links to the organization and author search. The dated graph remains separate from current search results.

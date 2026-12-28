@@ -1,14 +1,24 @@
 # Render the profile with Blood
 
-Run `scripts/render` from the repository root to rebuild [Kevin’s profile](../README.md) and all three SVGs. The build works offline with [Blood 0.0.25](https://github.com/anomalyco/blood/releases/tag/v0.0.25), Bash, Clang 19 and LLD on Linux. Set `BLOOD_CC` to use a different compatible compiler.
+Run `scripts/render` from the repository root to rebuild [Kevin’s profile](../README.md). The build works offline with [Blood 0.0.26](https://github.com/anomalyco/blood/releases/tag/v0.0.26), Bash, Clang 19 and LLD on Linux. Set `BLOOD_CC` for a different compatible compiler.
 
 | Layer | Evidence in this repo | Why chosen |
 | --- | --- | --- |
-| Blood | [Workspace](../workspace.blood), [activity data](../core/activity.blood) | Keep counts and scaling independent of I/O. |
-| SVG | [Artwork](../app/art.blood) | Draw the skyline and project scenes with paths, gradients and deterministic loops. No external fonts or image requests. |
-| Markdown | [Profile and chart](../app/main.blood) | Keep descriptions, alt text and links accessible when GitHub scales the artwork down. |
+| Blood | [Workspace](../workspace.blood), [activity data](../core/activity.blood) | Pin the compiler and keep chart calculations independent of I/O. |
+| SVG | [Artwork](../app/art.blood), [brand inputs](../brand/) | Compose the real wordmark, fluid and ink stamps into separate link targets. |
+| GitHub Markdown | [Profile and chart](../app/main.blood) | Give the demos, project links and source changes their own keyboard targets and alt text. |
 
-Edit the Blood sources. The binary writes to `target/` and the script copies the outputs into place only after a successful build and render. Direct edits to the README and graphics will be overwritten. Run `scripts/render --check` to compare the build with the published files without replacing them.
+Edit the Blood sources. A clean staging directory keeps obsolete images out of new renders. Direct edits to the generated README and SVG files will be overwritten. Run `scripts/render --check` to compare a new build without replacing the published files.
+
+## Bloodstack reference
+
+The [28-project catalog](https://github.com/blood-stack/bloodstack/tree/87066086c8a67850c5e2fbe38c4aed63f2f64bdb/plans/prototype) provides the order, names, descriptions, wordmark, ink filter, color values and type. The [Hack license](../brand/LICENSE-Hack.md) covers the lettering and subset web fonts. The [fluid simulation license](../brand/LICENSE-blood) accompanies the captured backgrounds.
+
+Chrome captured the real Blood WebAssembly canvas with reduced motion, using the desktop and portrait layouts. The PNG regions in `brand/` are frozen inputs. Blood embeds them and both Hack weights in the header SVGs. The compact directory uses a local monospace fallback. Below 701 px, picture sources change the layout to a portrait header and a single column. GitHub clients that ignore picture sources receive the desktop layout.
+
+The [Brightwick](../assets/brightwick.png), [Bond](../assets/bond.png) and [Behold](../assets/behold.png) screenshots show the actual demo panels. Click a screenshot to try its demo or the adjacent text to inspect a commit or release. Fluid interaction, game controls and the mobile drawer run on [bloodstack.dev](https://bloodstack.dev/). The README itself runs no JavaScript.
+
+To refresh the catalog, compare `PROJECTS` in `app/art.blood` with the ordered links in the site's `#toc`. Update the headings, tests and affected captures together. Rebuild and verify all link destinations before committing.
 
 ## Activity data
 

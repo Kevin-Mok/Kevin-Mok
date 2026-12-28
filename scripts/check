@@ -5,7 +5,7 @@ usage() { echo "usage: scripts/check FILE.blood MIN_TESTS   (runs FILE_tests.blo
 case "${1:-}" in -h|--help) usage; exit 0 ;; esac
 [ $# -eq 2 ] && [[ $2 =~ ^[0-9]+$ ]] || { usage >&2; exit 2; }
 cd "$(dirname "$0")/.." || exit 2
-export PATH="$HOME/.blood/bin:$PATH" BLOOD_TOOLCHAIN="${BLOOD_TOOLCHAIN:-0.0.25}"
+export PATH="$HOME/.blood/bin:$PATH"
 export BLOOD_CC="${BLOOD_CC:-clang-19}"
 file=$1 min=$2 tests="${1%.blood}_tests.blood"
 fail() { echo "FAIL $file: $1"; exit 1; }

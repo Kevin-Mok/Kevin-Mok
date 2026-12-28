@@ -8,11 +8,16 @@ fi
 export BLOOD_CC="${BLOOD_CC:-clang-19}"
 mkdir -p target
 blood build app -o target/profile
-target/profile
-for file in README.md assets/{toronto,projects,activity}.svg; do
+stage=$(mktemp -d "$PWD/target/render.XXXXXXXX")
+trap 'rm -rf "$stage"' EXIT
+ln -s "$PWD/brand" "$stage/brand"
+mkdir -p "$stage/target/assets/index"
+(cd "$stage" && ../profile)
+for output in "$stage"/target/{README.md,assets/*.svg,assets/index/*.svg}; do
+    file=${output#"$stage/target/"}
     if [[ ${1:-} == --check ]]; then
-        diff -q "target/${file##*/}" "$file"
+        diff -q "$output" "$file"
     else
-        install -m 644 "target/${file##*/}" "$file"
+        install -Dm644 "$output" "$file"
     fi
 done

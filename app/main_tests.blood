@@ -19,7 +19,7 @@ test "The curve passes through all points." {
 }
 
 test "SVG line endpoints match circle positions." {
-    let svg = chart()
+    let svg = chart("")
     let ys: [u64; 7] = [152, 152, 152, 80, 72, 87, 76]
     assert svg.contains(curve(ys))
     for i in 0..ys.len() {
@@ -28,13 +28,14 @@ test "SVG line endpoints match circle positions." {
     assert svg.contains("863")
 }
 
-test "The profile leads with Blood Stack and embeds only local art." {
+test "The profile leads with Kevin’s Bloodstack masthead and uses local images." {
     let text = readme()
-    assert text.starts_with("[![Kevin Mok")
-    assert text.contains("](https://github.com/blood-stack)")
-    assert text.contains("assets/toronto.svg")
-    assert text.contains("assets/projects.svg")
+    assert text.starts_with("<p><a href=\"https://github.com/blood-stack\"")
+    assert text.contains("Kevin Mok")
+    assert text.contains("assets/hero.svg")
     assert text.contains("assets/activity.svg")
-    assert !text.contains("](https://img.")
-    assert !text.contains("<img")
+    assert !text.contains("src=\"https:")
+    assert !text.contains("toronto.svg")
+    assert !text.contains("projects.svg")
+    assert chart("").contains("#0a0a0a")
 }

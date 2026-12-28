@@ -35,3 +35,24 @@ Milestone `feat: render the GitHub profile and Blood Stack artwork in Blood`. On
 - The query in docs/rendering.md reproduced all counts. GitHub confirmed the public repositories, release, gist and author links. The showcase and portfolio responded HTTP 200. The staged diff passed `git diff --cached --check` and `privacy-gate check`.
 
 The profile is ready for one commit. The dated chart requires a deliberate update. GitHub search provides current activity separately.
+
+## Revision · match the Bloodstack site
+
+The first design used unrelated skyline and project illustrations. The new visual baseline is the local Bloodstack catalog, its current 28 entries and the desktop and phone screenshots. The reference checkout is changing independently. Read it without changing it. Keep the profile in Blood and use the live site for WebGL, drawer navigation and demos.
+
+- [x] Compare the existing output with Bloodstack's catalog CSS, wordmark, fluid canvas and screenshots.
+- [x] Capture the real background, port the visual and navigation contracts to tests and confirm the published profile fails them.
+- [x] Render the new header, numbered project links and activity strip. Remove the previous graphics. Keep public source and personal links accessible.
+- [x] Compare at phone and desktop widths, verify all destinations and regenerated files, update documentation and run the profile gates.
+
+Revert this revision to restore dd13f58. The earlier local plan and existing lesson remain separate from this change.
+
+Host launcher minimum changed mid-session. Use the installed 0.0.26 workspace pin and remove the duplicate script override. Re-run all checks on that toolchain.
+
+### Revision results
+
+Milestone `feat: match the Bloodstack site on the GitHub profile`. Chrome captured the ruby fluid in both orientations and three demo panels. The catalog matches Bloodstack 8706608. GitHub has a narrower content area than the desktop site, so show two columns across and switch to full-width links on phones. No WebGL runs in the README.
+
+- Initial `blood test core app` on 0.0.26 gave 3 expected failures for the masthead, catalog and independent navigation. Two follow-up tests failed before adding the phone layout and separate links for the featured changes.
+- `scripts/check core/activity.blood 3`, `scripts/check app/main.blood 3` and `scripts/check app/art.blood 4` passed. `blood check core app`, `blood lint core app`, `blood test core app` and `scripts/render --check` exited 0 with 10 passing tests and zero lint findings.
+- Compared GitHub-rendered Markdown in Chrome at 1420 and 390 px. Content widths matched 846 and 308 px respectively. Fixed narrow-screen gaps with picture sources. All 56 file references resolve and the live site serves all 28 anchors. `xmllint --noout assets/*.svg assets/index/*.svg` exited 0.

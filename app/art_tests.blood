@@ -1,16 +1,36 @@
 namespace profile
 
-test "The skyline identifies the developer and the organization." {
-    let svg = skyline()
-    assert svg.contains("Kevin Mok")
-    assert svg.contains("Blood Stack")
-    assert svg.contains("<title>")
+test "Every project has its own linked Bloodstack demo in the catalog." {
+    let text = readme()
+    assert text.contains("https://bloodstack.dev/#bullet")
+    assert text.contains("https://bloodstack.dev/#bmoi")
+    assert text.contains("https://bloodstack.dev/#behold")
+    assert text.split("src=\"assets/index/").len() == 29
 }
 
-test "The project illustration uses local vector shapes." {
-    let svg = showcase()
-    assert svg.contains("<title>")
-    assert svg.contains("<path")
-    assert !svg.contains("<image")
-    assert !svg.contains("<script")
+test "The three highlighted demos and navigation destinations are separate links." {
+    let text = readme()
+    assert text.contains("assets/play-bullet.svg")
+    assert text.contains("assets/play-brightwick.svg")
+    assert text.contains("assets/compare.svg")
+    assert text.contains("https://github.com/blood-stack")
+    assert text.contains("https://kevin-mok.com/")
+    assert text.contains("https://blood-lang.org/")
+}
+
+test "Narrow profiles get a portrait masthead and full-width rows in numeric order." {
+    let text = readme()
+    assert text.contains("phone-hero.svg")
+    assert text.contains("srcset=\"assets/index/bullet.svg\" width=\"100%\"")
+    let second = text.find("assets/index/brightwick.svg")?
+    assert second < text.find("assets/index/board.svg")?
+}
+
+test "Featured work links the change and its actual demo separately." {
+    let text = readme()
+    for name in ["brightwick", "bond", "behold"] {
+        assert text.contains("assets/$name.svg")
+        assert text.contains("assets/$name.png")
+        assert text.contains("https://github.com/blood-stack/$name/")
+    }
 }

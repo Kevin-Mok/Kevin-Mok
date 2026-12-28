@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 58" font-family="Hack,DejaVu Sans Mono,monospace">
+<title>06 boutme · Portfolio</title>
+<style>@media(max-width:320px){.desc{font-size:18px}.name{font-size:21px}.num{font-size:18px}}</style>
+<rect width="500" height="58" fill="#0a0a0a"/>
+<g transform="translate(22 0)">
+  <path d="M0 .5H456" stroke="#514345"/>
+  <text class="num" x="5" y="36" fill="#ff6173" font-size="16" font-weight="bold">06</text>
+  <text class="name" x="43" y="37" fill="#f4f2ee" font-size="20" font-weight="bold">boutme</text>
+  <text class="desc" x="450" y="36" fill="#bdb8b2" font-size="17" text-anchor="end">Portfolio</text>
+</g>
+</svg>
