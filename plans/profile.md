@@ -56,3 +56,9 @@ Milestone `feat: match the Bloodstack site on the GitHub profile`. Chrome captur
 - Initial `blood test core app` on 0.0.26 gave 3 expected failures for the masthead, catalog and independent navigation. Two follow-up tests failed before adding the phone layout and separate links for the featured changes.
 - `scripts/check core/activity.blood 3`, `scripts/check app/main.blood 3` and `scripts/check app/art.blood 4` passed. `blood check core app`, `blood lint core app`, `blood test core app` and `scripts/render --check` exited 0 with 10 passing tests and zero lint findings.
 - Compared GitHub-rendered Markdown in Chrome at 1420 and 390 px. Content widths matched 846 and 308 px respectively. Fixed narrow-screen gaps with picture sources. All 56 file references resolve and the live site serves all 28 anchors. `xmllint --noout assets/*.svg assets/index/*.svg` exited 0.
+
+### Follow-up · image alignment
+
+The first published check passed at 1420 and 390 px. Extending it to 320 and 820 px exposed gaps from vertically centering short images inside GitHub line boxes. At 768 px the measured gap was 4.45 px. Chrome’s top alignment reduced it to zero in the header and project grid at 320, 390, 768, 820, 920, 1010 and 1420 px. A new image-alignment assertion failed on the previous README. Rebuild the profile with all images top-aligned and verify the live page at those widths.
+
+The follow-up passed `scripts/check app/art.blood 5`, `blood test core app` (11 passes, zero failures), `blood lint core app` (zero findings) and `scripts/render --check`. All 44 image links use top alignment.

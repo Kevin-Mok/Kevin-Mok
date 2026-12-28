@@ -54,7 +54,7 @@ priv fn chart(style: str) -> str {
 
 priv fn link(file: str, label: str, url: str, width: u64, phone_width: u64) -> str {
     let phone = if file.starts_with("index/") { file.clone() } else { "phone-$file" }
-    "<a href=\"$url\"><picture><source media=\"(max-width: 700px)\" srcset=\"assets/$phone.svg\" width=\"$phone_width%\"><img src=\"assets/$file.svg\" width=\"$width%\" align=\"middle\" alt=\"$label\"></picture></a>"
+    "<a href=\"$url\"><picture><source media=\"(max-width: 700px)\" srcset=\"assets/$phone.svg\" width=\"$phone_width%\"><img src=\"assets/$file.svg\" width=\"$width%\" align=\"top\" alt=\"$label\"></picture></a>"
 }
 
 priv fn readme() -> str {
@@ -83,10 +83,10 @@ priv fn readme() -> str {
         text.push("<br>\n")
         text.push(link(f.name, "${f.name} · ${f.summary.replace("\n", " ")} ${f.action}", "$org/${f.name}/${f.path}", 32, 100))
         let shot = "assets/${f.name}.png"
-        text.push("<a href=\"${site}#${f.name}\"><picture><source media=\"(max-width: 700px)\" srcset=\"$shot\" width=\"100%\"><img src=\"$shot\" width=\"68%\" align=\"middle\" alt=\"Try ${f.name} on Bloodstack\"></picture></a>")
+        text.push("<a href=\"${site}#${f.name}\"><picture><source media=\"(max-width: 700px)\" srcset=\"$shot\" width=\"100%\"><img src=\"$shot\" width=\"68%\" align=\"top\" alt=\"Try ${f.name} on Bloodstack\"></picture></a>")
     }
     text.push("""
-        <br><a href="https://github.com/search?q=org%3Ablood-stack+author%3AKevin-Mok&amp;type=commits&amp;s=committer-date&amp;o=desc"><img src="assets/activity.svg" width="100%" align="middle" alt="Kevin Mok · ${profilecore.total()} commits across 21 public Blood Stack repositories · Dec 21–27, 2026"></a></p>
+        <br><a href="https://github.com/search?q=org%3Ablood-stack+author%3AKevin-Mok&amp;type=commits&amp;s=committer-date&amp;o=desc"><img src="assets/activity.svg" width="100%" align="top" alt="Kevin Mok · ${profilecore.total()} commits across 21 public Blood Stack repositories · Dec 21–27, 2026"></a></p>
 
         **[My latest commits](https://github.com/search?q=org%3Ablood-stack+author%3AKevin-Mok&type=commits&s=committer-date&o=desc)** · [Blood Stack repositories](https://github.com/blood-stack) · [How I built this profile in Blood](docs/rendering.md)
 

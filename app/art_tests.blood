@@ -34,3 +34,8 @@ test "Featured work links the change and its actual demo separately." {
         assert text.contains("https://github.com/blood-stack/$name/")
     }
 }
+
+test "All image links align at the top to avoid seams in GitHub line boxes." {
+    let text = readme()
+    assert text.split("<img ").len() == text.split("align=\"top\"").len()
+}
